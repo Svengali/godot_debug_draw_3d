@@ -91,14 +91,14 @@ def setup_defines_and_flags(env: SConsEnvironment, src_out):
             print("No telemetry source file found.")
             env.Exit(1)
 
-    if env["lto"] != "none":
-        if env.get("is_msvc", False):
-            env.AppendUnique(CCFLAGS=["/GL"])
-            env.AppendUnique(ARFLAGS=["/LTCG"])
-            env.AppendUnique(LINKFLAGS=["/LTCG"])
-        else:
-            env.AppendUnique(CCFLAGS=["-flto"])
-            env.AppendUnique(LINKFLAGS=["-flto"])
+#    if env["lto"] != "none":
+#        if env.get("is_msvc", False):
+#            env.AppendUnique(CCFLAGS=["/GL"])
+#            env.AppendUnique(ARFLAGS=["/LTCG"])
+#            env.AppendUnique(LINKFLAGS=["/LTCG"])
+#        else:
+#            env.AppendUnique(CCFLAGS=["-flto"])
+#            env.AppendUnique(LINKFLAGS=["-flto"])
 
     if env["tracy_enabled"]:
         env.Append(CPPDEFINES=["TRACY_ENABLE", "TRACY_ON_DEMAND", "TRACY_DELAYED_INIT", "TRACY_MANUAL_LIFETIME"])
